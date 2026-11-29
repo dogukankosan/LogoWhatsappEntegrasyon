@@ -28,10 +28,7 @@ Logo ERP için sipariş bilgilendirme ve raporlama çözümü. Siparişleri Logo
 4. Arayüzden sırasıyla SQL bağlantısı, firma, mail, WhatsApp ve web servis ayarlarını girin.
 5. Web projesi için `DKNotificationWeb/Web.config` içindeki `DBConnection` bağlantı cümlesini kendi sunucunuza göre düzenleyin.
 
-## Güvenlik notları
 
-- Repoda hiçbir gerçek şifre, token veya bağlantı bilgisi bulunmaz; tüm ayarlar kurulumdan sonra arayüzden girilir.
-- Ayar veritabanındaki hassas alanlar AES ile şifrelenir. Kendi kurulumunuzda `EncryptionHelper` sınıflarındaki anahtar/IV değerlerini değiştirmeniz önerilir (UI, Service ve Web projelerinde aynı olmalıdır).
 
 ## Geliştirici
 
