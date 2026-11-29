@@ -6323,7 +6323,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_0968F56622FF4401B786FAE1B855749C"
             {
-            "SourcePath" = "8:..\\DKNotificationUI\\bin\\Debug\\Queries\\CreateTable.sql"
+            "SourcePath" = "8:..\\DKNotificationUI\\Queries\\CreateTable.sql"
             "TargetName" = "8:CreateTable.sql"
             "Tag" = "8:"
             "Folder" = "8:_ABBE166433FE47B2A984347A976178E7"
@@ -7582,7 +7582,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_2E41778A122346C5828DE7A786BA6167"
             {
-            "SourcePath" = "8:..\\DKNotificationUI\\bin\\Debug\\Queries\\Trigger.sql"
+            "SourcePath" = "8:..\\DKNotificationUI\\Queries\\Trigger.sql"
             "TargetName" = "8:Trigger.sql"
             "Tag" = "8:"
             "Folder" = "8:_ABBE166433FE47B2A984347A976178E7"
@@ -10308,7 +10308,7 @@
             }
             "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_7E48950E85034130B80F27D33E599667"
             {
-            "SourcePath" = "8:..\\DKNotificationUI\\bin\\Debug\\Queries\\CreateTableFilter.sql"
+            "SourcePath" = "8:..\\DKNotificationUI\\Queries\\CreateTableFilter.sql"
             "TargetName" = "8:CreateTableFilter.sql"
             "Tag" = "8:"
             "Folder" = "8:_ABBE166433FE47B2A984347A976178E7"
