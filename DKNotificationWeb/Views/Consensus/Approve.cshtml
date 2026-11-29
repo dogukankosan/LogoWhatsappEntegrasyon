@@ -1,0 +1,145 @@
+﻿@using System.Web.Mvc
+@{
+    Layout = null;
+    string ConsenID = ViewBag.Consensus ?? "";
+    string token = ViewBag.Token ?? "";
+    string password = ViewBag.Password ?? "";
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mutabakat Bilgilendirme Servisi</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="icon" type="image/x-icon" href="@Url.Content(" ~/favicon.ico")" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ccc, #eee);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-image: url('@Url.Content("~/mut.png")');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const constConsen = @Html.Raw(Json.Encode(ConsenID));
+            const token = @Html.Raw(Json.Encode(token));
+            const password = @Html.Raw(Json.Encode(password));
+            const submitForm = (action, reason, name, phone) => {
+                const form = document.createElement("form");
+                form.method = "POST";
+                form.action = "@Url.Action("ConfirmOrder", "Consensus")";
+                const addField = (name, value) => {
+                    const input = document.createElement("input");
+                    input.type = "hidden";
+                    input.name = name;
+                    input.value = value;
+                    form.appendChild(input);
+                };
+                addField("token", token);
+                addField("password", password);
+                addField("conseusID", constConsen);
+                addField("action", action);
+                if (reason) addField("reason", reason);
+                if (name) addField("fullname", name);
+                if (phone) addField("phone", phone);
+                document.body.appendChild(form);
+                form.submit();
+            };
+            setTimeout(() => {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Logo Mutabakat Onayı',
+                    text: 'Mutabakat No: ' + constConsen + ' Onaylıyor musunuz?',
+                    showCancelButton: true,
+                    confirmButtonText: '✅ Evet, Onayla',
+                    cancelButtonText: '❌ Hayır, Reddet',
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        Swal.fire({
+                            title: 'Onaylayan Bilgileri',
+                            html:
+                                '<input id="nameInput" class="swal2-input" placeholder="Ad Soyad">' +
+                                '<input id="phoneInput" class="swal2-input" placeholder="Telefon (örn. 05321234567)">',
+                            showCancelButton: true,
+                            confirmButtonText: 'Gönder',
+                            cancelButtonText: 'Vazgeç',
+                            focusConfirm: false,
+                            preConfirm: () => {
+                                const name = document.getElementById('nameInput').value.trim();
+                                const phone = document.getElementById('phoneInput').value.trim();
+                                const phoneRegex = /^\d{10,15}$/;
+                                if (!name) return Swal.showValidationMessage('Ad Soyad boş bırakılamaz!');
+                                if (!phoneRegex.test(phone)) return Swal.showValidationMessage('Geçerli bir telefon giriniz (10-15 rakam)');
+                                return { name, phone };
+                            }
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                const data = result.value;
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Onaylandı!',
+                                    text: 'Mutabakat başarıyla onaylandı.',
+                                    confirmButtonColor: 'green'
+                                }).then(() => {
+                                    submitForm('approve', '', data.name, data.phone);
+                                });
+                            }
+                        });
+                    } else if (result.dismiss === Swal.DismissReason.cancel) {
+                        Swal.fire({
+                            title: 'Reddetme Bilgileri',
+                            html:
+                                '<textarea id="reasonInput" class="swal2-textarea" placeholder="Reddetme sebebi" maxlength="250"></textarea>' +
+                                '<input id="nameInput" class="swal2-input" placeholder="Ad Soyad">' +
+                                '<input id="phoneInput" class="swal2-input" placeholder="Telefon (örn. 05321234567)">',
+                            showCancelButton: true,
+                            confirmButtonText: 'Gönder',
+                            cancelButtonText: 'Vazgeç',
+                            focusConfirm: false,
+                            preConfirm: () => {
+                                const reason = document.getElementById('reasonInput').value.trim();
+                                const name = document.getElementById('nameInput').value.trim();
+                                const phone = document.getElementById('phoneInput').value.trim();
+                                const phoneRegex = /^\d{10,15}$/;
+                                if (!reason) return Swal.showValidationMessage('Sebep alanı boş bırakılamaz!');
+                                if (reason.length > 250) return Swal.showValidationMessage('Sebep en fazla 250 karakter olabilir!');
+                                if (!name) return Swal.showValidationMessage('Ad Soyad boş bırakılamaz!');
+                                if (!phoneRegex.test(phone)) return Swal.showValidationMessage('Geçerli bir telefon giriniz (10-15 rakam)');
+                                return { reason, name, phone };
+                            }
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                const data = result.value;
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Reddedildi!',
+                                    text: 'Mutabakat reddedildi.',
+                                    confirmButtonColor: 'red'
+                                }).then(() => {
+                                    submitForm('reject', data.reason, data.name, data.phone);
+                                });
+                            }
+                        });
+                    }
+                });
+            }, 500);
+        });
+    </script>
+</body>
+</html>
