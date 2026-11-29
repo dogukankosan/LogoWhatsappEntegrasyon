@@ -2,6 +2,8 @@
 
 Logo ERP için sipariş bilgilendirme ve raporlama çözümü. Siparişleri Logo veritabanından okur, PDF üretir, e-posta ve WhatsApp (Twilio) üzerinden müşteriye gönderir; web tarafında sipariş onay / mutabakat sayfaları sunar.
 
+<img width="1077" height="705" alt="wp" src="https://github.com/user-attachments/assets/83147ba8-06ae-4b31-9c03-71470acc0fc0" />
+
 ## Projeler
 
 | Proje | Açıklama |
